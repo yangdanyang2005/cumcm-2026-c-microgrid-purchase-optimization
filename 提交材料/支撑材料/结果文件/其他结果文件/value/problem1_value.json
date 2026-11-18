@@ -1,0 +1,188 @@
+{
+  "period": "附件1代表日",
+  "official_strategy": "已知全天信息的循环储能调度",
+  "price": {
+    "actual_yuan": 35126.948589289634,
+    "ideal_yuan": 35126.9485892896,
+    "extra_yuan": 3.637978807091713e-11,
+    "extra_pct": 1.0356660493422287e-13,
+    "efficiency": 0.999999999999999
+  },
+  "vs_no_storage": {
+    "actual_yuan": 35126.948589289634,
+    "ideal_yuan": 48052.0465908467,
+    "extra_yuan": -12925.098001557068,
+    "extra_pct": -26.898121762870208,
+    "efficiency": 1.3679539077726208
+  },
+  "purchase_kwh": 59482.69899835391,
+  "emergency": {
+    "emergency_days": 0,
+    "n_days": 1,
+    "day_rate": 0.0,
+    "emergency_slots": 0,
+    "slot_rate": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "cvar95": 0.0,
+    "mean": 0.0,
+    "median": 0.0,
+    "worst_share_days": 1,
+    "emergency_kwh": 0.0
+  },
+  "waste": {
+    "pv_available_kwh": 55482.835666666666,
+    "pv_used_kwh": 55482.835666666666,
+    "pv_curtail_kwh": 4.245770401922755e-13,
+    "pv_curtail_rate": 7.65240339810814e-18,
+    "charge_kwh": 20740.66613168725,
+    "discharge_kwh": 16799.939566666668,
+    "storage_loss_kwh": 3940.7265650205773,
+    "storage_loss_vs_throughput": 0.10497237569060774,
+    "note": "问题1已知全天数据，弃光来自储能功率/容量约束，不是预测误差。"
+  },
+  "forecast": {
+    "applicable": false,
+    "note": "问题1不需要预测。"
+  },
+  "check": {
+    "max_balance_abs": 2.2737367544323206e-13,
+    "max_soc_dyn_abs": 9.094947017729282e-13,
+    "soc_min": 1200.0,
+    "soc_max": 10800.0,
+    "soc_box_ok": true,
+    "cyclic_gap": 0.0,
+    "simultaneous_cd": 0.0,
+    "pv_overuse": 0.0,
+    "neg_g": 0.0
+  },
+  "sensitivity": {
+    "reoptimize": {
+      "base": {
+        "cost_yuan": 35126.948589289634,
+        "purchase_kwh": 59482.69899835391,
+        "emergency_kwh": 0.0,
+        "pv_curtail_kwh": 0.0,
+        "storage_loss_kwh": 3940.7265650205773
+      },
+      "load_up10": {
+        "cost_yuan": 42745.80854907042,
+        "purchase_kwh": 70793.08703390947,
+        "emergency_kwh": 0.0,
+        "pv_curtail_kwh": 0.0,
+        "storage_loss_kwh": 4148.633790576132,
+        "d_cost_yuan": 7618.859959780784,
+        "d_cost_pct": 21.68950126827643,
+        "d_emergency_kwh": 0.0
+      },
+      "load_down10": {
+        "cost_yuan": 28073.627584719536,
+        "purchase_kwh": 48069.106477407404,
+        "emergency_kwh": 0.0,
+        "pv_curtail_kwh": 0.0,
+        "storage_loss_kwh": 3629.614854074074,
+        "d_cost_yuan": -7053.321004570098,
+        "d_cost_pct": -20.079515266295257,
+        "d_emergency_kwh": 0.0
+      },
+      "pv_down20": {
+        "cost_yuan": 42269.09213531412,
+        "purchase_kwh": 70886.3258863,
+        "emergency_kwh": 0.0,
+        "pv_curtail_kwh": 0.0,
+        "storage_loss_kwh": 4247.786319633334,
+        "d_cost_yuan": 7142.143546024483,
+        "d_cost_pct": 20.3323768014457,
+        "d_emergency_kwh": 0.0
+      },
+      "cloudy_streak": {
+        "cost_yuan": 65584.26873098858,
+        "purchase_kwh": 102183.3563385288,
+        "emergency_kwh": 0.0,
+        "pv_curtail_kwh": 0.0,
+        "storage_loss_kwh": 5029.257155195473,
+        "d_cost_yuan": 30457.320141698947,
+        "d_cost_pct": 86.7064216075561,
+        "d_emergency_kwh": 0.0
+      },
+      "price_spike": {
+        "cost_yuan": 42485.46429407463,
+        "purchase_kwh": 59482.69899835391,
+        "emergency_kwh": 0.0,
+        "pv_curtail_kwh": 0.0,
+        "storage_loss_kwh": 3940.7265650205773,
+        "d_cost_yuan": 7358.515704784993,
+        "d_cost_pct": 20.94834877581322,
+        "d_emergency_kwh": 0.0
+      }
+    },
+    "fixed_plan": {
+      "base": {
+        "cost_yuan": 35126.948589289634,
+        "purchase_kwh": 59482.69899835391,
+        "emergency_kwh": 0.0,
+        "pv_curtail_kwh": 0.0,
+        "storage_loss_kwh": 3940.726565020577
+      },
+      "load_up10": {
+        "cost_yuan": 71668.01568012607,
+        "purchase_kwh": 70056.22199557614,
+        "emergency_kwh": 10573.522997222226,
+        "pv_curtail_kwh": 0.0,
+        "storage_loss_kwh": 4147.196197668724,
+        "d_cost_yuan": 36541.06709083644,
+        "d_cost_pct": 104.02573681557405,
+        "d_emergency_kwh": 10573.522997222226
+      },
+      "load_down10": {
+        "cost_yuan": 35126.948589289634,
+        "purchase_kwh": 59482.69899835391,
+        "emergency_kwh": 0.0,
+        "pv_curtail_kwh": 3292.9685741563903,
+        "storage_loss_kwh": 3498.371605113168,
+        "d_cost_yuan": 0.0,
+        "d_cost_pct": 0.0,
+        "d_emergency_kwh": 0.0
+      },
+      "pv_down20": {
+        "cost_yuan": 70837.66631941209,
+        "purchase_kwh": 70886.3258863,
+        "emergency_kwh": 11403.626887946084,
+        "pv_curtail_kwh": 0.0,
+        "storage_loss_kwh": 4247.786319633334,
+        "d_cost_yuan": 35710.71773012246,
+        "d_cost_pct": 101.66188400722862,
+        "d_emergency_kwh": 11403.626887946084
+      },
+      "cloudy_streak": {
+        "cost_yuan": 187413.5492977844,
+        "purchase_kwh": 102183.3563385288,
+        "emergency_kwh": 42700.65734017489,
+        "pv_curtail_kwh": 0.0,
+        "storage_loss_kwh": 5029.257155195473,
+        "d_cost_yuan": 152286.60070849478,
+        "d_cost_pct": 433.53210803778063,
+        "d_emergency_kwh": 42700.65734017489
+      },
+      "price_spike": {
+        "cost_yuan": 42485.46429407463,
+        "purchase_kwh": 59482.69899835391,
+        "emergency_kwh": 0.0,
+        "pv_curtail_kwh": 0.0,
+        "storage_loss_kwh": 3940.726565020577,
+        "d_cost_yuan": 7358.515704784993,
+        "d_cost_pct": 20.94834877581322,
+        "d_emergency_kwh": 0.0
+      }
+    },
+    "labels": {
+      "base": "基准实况",
+      "load_up10": "负荷上浮10%",
+      "load_down10": "负荷下浮10%",
+      "pv_down20": "光伏下调20%",
+      "cloudy_streak": "四季连续阴天",
+      "price_spike": "高峰电价放大2.5倍"
+    },
+    "note": "重新优化衡量模型对扰动的适应能力；固定计划衡量原购电策略的鲁棒性。"
+  }
+}

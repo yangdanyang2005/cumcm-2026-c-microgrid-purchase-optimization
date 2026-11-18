@@ -1,0 +1,104 @@
+{
+  "hours": [
+    12,
+    18
+  ],
+  "periods": {
+    "full": {
+      "metrics": {
+        "n_days": 334,
+        "pv_available_kwh": 19068889.994283333,
+        "pv_curtail_kwh": 1132334.366788146,
+        "pv_curtail_rate": 0.05938124175699838,
+        "charge_kwh": 6892981.321065072,
+        "discharge_kwh": 5583631.034238115,
+        "storage_loss_kwh": 1309701.580355187,
+        "storage_loss_vs_throughput": 0.10497253124951807,
+        "storage_loss_vs_load": 0.035389612172002205,
+        "emergency_p95_kwh": 3322.8784053305308,
+        "emergency_kwh": 231732.09641888895,
+        "emergency_days": 235,
+        "plan_kwh": 20647188.119430993,
+        "adj_kwh": 20648557.383157764,
+        "cost": 13382293.360952053,
+        "evaluation_start_soc_kwh": 8791.628437803955,
+        "evaluation_end_soc_kwh": 8440.334909574296,
+        "emergency_cvar95_kwh": 5509.052132022024,
+        "emergency_max_kwh": 11199.714764004726
+      },
+      "checks": {
+        "balance_max_abs_kwh": 2.2737367544323206e-13,
+        "soc_dynamics_max_abs_kwh": 1.0231815394945443e-12,
+        "soc_continuity_max_abs_kwh": 0.0,
+        "storage_loss_identity_abs_kwh": 2.3283064365386963e-10,
+        "pv_overuse_max_kwh": 0.0,
+        "soc_bounds_ok": true,
+        "passed": true
+      }
+    },
+    "screening": {
+      "metrics": {
+        "n_days": 242,
+        "pv_available_kwh": 14848395.4716,
+        "pv_curtail_kwh": 947654.2836691855,
+        "pv_curtail_rate": 0.06382199918379937,
+        "charge_kwh": 4912830.56001966,
+        "discharge_kwh": 3980080.7888990403,
+        "storage_loss_kwh": 933514.2547685261,
+        "storage_loss_vs_throughput": 0.10497285063816959,
+        "storage_loss_vs_load": 0.03437036310720425,
+        "emergency_p95_kwh": 3470.1890873083007,
+        "emergency_kwh": 202801.02075595898,
+        "emergency_days": 196,
+        "plan_kwh": 14323513.131652966,
+        "adj_kwh": 14324900.235352226,
+        "cost": 9396052.185958112,
+        "evaluation_start_soc_kwh": 8791.628437803955,
+        "evaluation_end_soc_kwh": 8027.144789897891,
+        "emergency_cvar95_kwh": 5971.250244097058,
+        "emergency_max_kwh": 11199.714764004726
+      },
+      "checks": {
+        "balance_max_abs_kwh": 2.2737367544323206e-13,
+        "soc_dynamics_max_abs_kwh": 1.0231815394945443e-12,
+        "soc_continuity_max_abs_kwh": 0.0,
+        "storage_loss_identity_abs_kwh": 4.656612873077393e-10,
+        "pv_overuse_max_kwh": 0.0,
+        "soc_bounds_ok": true,
+        "passed": true
+      }
+    },
+    "winter_holdout": {
+      "metrics": {
+        "n_days": 92,
+        "pv_available_kwh": 4220494.522683334,
+        "pv_curtail_kwh": 184680.08311896079,
+        "pv_curtail_rate": 0.04375792507877576,
+        "charge_kwh": 1980150.7610454117,
+        "discharge_kwh": 1603550.2453390749,
+        "storage_loss_kwh": 376187.32558666065,
+        "storage_loss_vs_throughput": 0.1049717386903846,
+        "storage_loss_vs_load": 0.03820076918891863,
+        "emergency_p95_kwh": 1352.7207851231688,
+        "emergency_kwh": 28931.07566292996,
+        "emergency_days": 39,
+        "plan_kwh": 6323674.987778027,
+        "adj_kwh": 6323657.147805536,
+        "cost": 3986241.1749939425,
+        "evaluation_start_soc_kwh": 8027.144789897891,
+        "evaluation_end_soc_kwh": 8440.334909574296,
+        "emergency_cvar95_kwh": 3218.172485045753,
+        "emergency_max_kwh": 4926.028658001351
+      },
+      "checks": {
+        "balance_max_abs_kwh": 2.2737367544323206e-13,
+        "soc_dynamics_max_abs_kwh": 1.0231815394945443e-12,
+        "soc_continuity_max_abs_kwh": 0.0,
+        "storage_loss_identity_abs_kwh": 2.3283064365386963e-10,
+        "pv_overuse_max_kwh": 0.0,
+        "soc_bounds_ok": true,
+        "passed": true
+      }
+    }
+  }
+}

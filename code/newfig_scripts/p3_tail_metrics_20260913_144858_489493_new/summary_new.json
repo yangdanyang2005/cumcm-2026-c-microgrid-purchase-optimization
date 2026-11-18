@@ -1,0 +1,840 @@
+{
+  "metadata": {
+    "input_path": "C:\\Users\\21712\\Downloads\\2026C题__\\2026C题\\code\\newfig_scripts\\p3_dma_comparison_20260913_143846_811468_new\\traces_new.npz",
+    "input_sha256": "bb94a4da10f2beb6a54d62681df15d2dac63739fb90ab712b14c4bcc2c9eb095",
+    "script_path": "C:\\Users\\21712\\Downloads\\2026C题__\\2026C题\\code\\newfig_scripts\\analyze_p3_rolling_tail_metrics_new.py",
+    "script_sha256": "47038d1064c2b7e18d38d6a2c7530ca39d470da152b00a1eab986c9cf66580b9",
+    "python_version": "3.12.14",
+    "numpy_version": "2.5.3",
+    "evaluation_start": "2025-02-01",
+    "evaluation_end": "2025-12-31",
+    "n_days": 334,
+    "all_days_including_zero_emergency": true,
+    "slots_per_day": 144,
+    "minutes_per_slot": 10,
+    "e_unit": "kWh per slot; directly summed, no extra 1/6 factor",
+    "cost_unit": "yuan per day; directly uses supplied trace costs",
+    "positive_emergency_threshold_kwh": 1e-06,
+    "quantile_method": "numpy.quantile, method='linear'; position=(n-1)*q in ascending order",
+    "cvar_method": "highest ceil(n*tail_percent/100) daily values averaged; empirical worst-day mean",
+    "continuous_slots_definition": "concatenate all dates, count consecutive slots with e > 1e-6 kWh",
+    "continuous_days_definition": "consecutive dates with sum(e) > 1e-6 kWh",
+    "threshold_days_definition": "strictly >5000 / >10000 kWh; equal values excluded; fixed thresholds",
+    "relative_change_definition": "100*(rolling-static)/static; negative means smaller; percent-rate absolute differences are percentage points",
+    "strategy_labels": {
+      "dma_static": "动态融合仅0点",
+      "dma_roll": "动态融合并滚动"
+    },
+    "limitations": [
+      "同次回测上的探索性描述性分析；未运行新方案，也未进行独立年份验证或统计显著性检验。",
+      "最高1%对应 ceil(334*0.01)=4 天；334天时仅4天，应与P95/CVaR95成组解读。",
+      "同时输出全部预先列出的有利、不利和持平指标，不按结果筛选阈值或季节。",
+      "此输入为上一轮重算轨迹，与旧汇总的小幅差异沿用，不调整或覆盖原结果。",
+      "尾部均值按各方案自己的最严重日期选取，不要求两方案选中相同日期。"
+    ]
+  },
+  "metrics": {
+    "dma_static": {
+      "emergency_total_kwh": 228646.9564935371,
+      "emergency_days": 235,
+      "emergency_day_rate_pct": 70.35928143712576,
+      "emergency_slots": 3544,
+      "emergency_slot_rate_pct": 7.368596141051231,
+      "emergency_daily_p95_kwh": 2789.6493965703503,
+      "emergency_daily_p99_kwh": 8110.668053987473,
+      "emergency_daily_max_kwh": 12941.983453327837,
+      "emergency_daily_cvar95_kwh": 5591.267171366408,
+      "emergency_daily_cvar99_kwh": 10538.642156741602,
+      "longest_emergency_slots_across_days": 42,
+      "longest_emergency_slots_within_day": 42,
+      "longest_emergency_minutes_across_days": 420,
+      "longest_emergency_days": 25,
+      "emergency_days_gt5000_kwh": 6,
+      "emergency_days_gt10000_kwh": 2,
+      "total_cost_yuan": 13354199.916377876,
+      "daily_cost_max_yuan": 86582.77604164332,
+      "daily_cost_cvar95_yuan": 67246.85434572029
+    },
+    "dma_roll": {
+      "emergency_total_kwh": 235954.3536594746,
+      "emergency_days": 235,
+      "emergency_day_rate_pct": 70.35928143712576,
+      "emergency_slots": 3673,
+      "emergency_slot_rate_pct": 7.636809713905522,
+      "emergency_daily_p95_kwh": 3437.2195379658924,
+      "emergency_daily_p99_kwh": 5361.522844951961,
+      "emergency_daily_max_kwh": 10847.848643501002,
+      "emergency_daily_cvar95_kwh": 5144.3837368247805,
+      "emergency_daily_cvar99_kwh": 8309.578899829618,
+      "longest_emergency_slots_across_days": 42,
+      "longest_emergency_slots_within_day": 42,
+      "longest_emergency_minutes_across_days": 420,
+      "longest_emergency_days": 27,
+      "emergency_days_gt5000_kwh": 6,
+      "emergency_days_gt10000_kwh": 1,
+      "total_cost_yuan": 13394710.045925505,
+      "daily_cost_max_yuan": 75406.83870858702,
+      "daily_cost_cvar95_yuan": 66299.10204079203
+    }
+  },
+  "comparison": [
+    {
+      "metric": "emergency_total_kwh",
+      "dma_static": 228646.9564935371,
+      "dma_roll": 235954.3536594746,
+      "rolling_minus_static": 7307.397165937524,
+      "rolling_relative_change_pct": 3.1959302139865016,
+      "lower_is_better": true,
+      "rolling_result": "更高"
+    },
+    {
+      "metric": "emergency_days",
+      "dma_static": 235,
+      "dma_roll": 235,
+      "rolling_minus_static": 0,
+      "rolling_relative_change_pct": 0.0,
+      "lower_is_better": true,
+      "rolling_result": "持平"
+    },
+    {
+      "metric": "emergency_day_rate_pct",
+      "dma_static": 70.35928143712576,
+      "dma_roll": 70.35928143712576,
+      "rolling_minus_static": 0.0,
+      "rolling_relative_change_pct": 0.0,
+      "lower_is_better": true,
+      "rolling_result": "持平"
+    },
+    {
+      "metric": "emergency_slots",
+      "dma_static": 3544,
+      "dma_roll": 3673,
+      "rolling_minus_static": 129,
+      "rolling_relative_change_pct": 3.639954853273138,
+      "lower_is_better": true,
+      "rolling_result": "更高"
+    },
+    {
+      "metric": "emergency_slot_rate_pct",
+      "dma_static": 7.368596141051231,
+      "dma_roll": 7.636809713905522,
+      "rolling_minus_static": 0.2682135728542905,
+      "rolling_relative_change_pct": 3.6399548532731245,
+      "lower_is_better": true,
+      "rolling_result": "更高"
+    },
+    {
+      "metric": "emergency_daily_p95_kwh",
+      "dma_static": 2789.6493965703503,
+      "dma_roll": 3437.2195379658924,
+      "rolling_minus_static": 647.5701413955421,
+      "rolling_relative_change_pct": 23.21331641860363,
+      "lower_is_better": true,
+      "rolling_result": "更高"
+    },
+    {
+      "metric": "emergency_daily_p99_kwh",
+      "dma_static": 8110.668053987473,
+      "dma_roll": 5361.522844951961,
+      "rolling_minus_static": -2749.1452090355124,
+      "rolling_relative_change_pct": -33.8954225562707,
+      "lower_is_better": true,
+      "rolling_result": "更低"
+    },
+    {
+      "metric": "emergency_daily_max_kwh",
+      "dma_static": 12941.983453327837,
+      "dma_roll": 10847.848643501002,
+      "rolling_minus_static": -2094.1348098268354,
+      "rolling_relative_change_pct": -16.180941795968376,
+      "lower_is_better": true,
+      "rolling_result": "更低"
+    },
+    {
+      "metric": "emergency_daily_cvar95_kwh",
+      "dma_static": 5591.267171366408,
+      "dma_roll": 5144.3837368247805,
+      "rolling_minus_static": -446.88343454162714,
+      "rolling_relative_change_pct": -7.992525144034866,
+      "lower_is_better": true,
+      "rolling_result": "更低"
+    },
+    {
+      "metric": "emergency_daily_cvar99_kwh",
+      "dma_static": 10538.642156741602,
+      "dma_roll": 8309.578899829618,
+      "rolling_minus_static": -2229.0632569119844,
+      "rolling_relative_change_pct": -21.151332626718382,
+      "lower_is_better": true,
+      "rolling_result": "更低"
+    },
+    {
+      "metric": "longest_emergency_slots_across_days",
+      "dma_static": 42,
+      "dma_roll": 42,
+      "rolling_minus_static": 0,
+      "rolling_relative_change_pct": 0.0,
+      "lower_is_better": true,
+      "rolling_result": "持平"
+    },
+    {
+      "metric": "longest_emergency_slots_within_day",
+      "dma_static": 42,
+      "dma_roll": 42,
+      "rolling_minus_static": 0,
+      "rolling_relative_change_pct": 0.0,
+      "lower_is_better": true,
+      "rolling_result": "持平"
+    },
+    {
+      "metric": "longest_emergency_minutes_across_days",
+      "dma_static": 420,
+      "dma_roll": 420,
+      "rolling_minus_static": 0,
+      "rolling_relative_change_pct": 0.0,
+      "lower_is_better": true,
+      "rolling_result": "持平"
+    },
+    {
+      "metric": "longest_emergency_days",
+      "dma_static": 25,
+      "dma_roll": 27,
+      "rolling_minus_static": 2,
+      "rolling_relative_change_pct": 8.0,
+      "lower_is_better": true,
+      "rolling_result": "更高"
+    },
+    {
+      "metric": "emergency_days_gt5000_kwh",
+      "dma_static": 6,
+      "dma_roll": 6,
+      "rolling_minus_static": 0,
+      "rolling_relative_change_pct": 0.0,
+      "lower_is_better": true,
+      "rolling_result": "持平"
+    },
+    {
+      "metric": "emergency_days_gt10000_kwh",
+      "dma_static": 2,
+      "dma_roll": 1,
+      "rolling_minus_static": -1,
+      "rolling_relative_change_pct": -50.0,
+      "lower_is_better": true,
+      "rolling_result": "更低"
+    },
+    {
+      "metric": "total_cost_yuan",
+      "dma_static": 13354199.916377876,
+      "dma_roll": 13394710.045925505,
+      "rolling_minus_static": 40510.129547629505,
+      "rolling_relative_change_pct": 0.3033512288366076,
+      "lower_is_better": true,
+      "rolling_result": "更高"
+    },
+    {
+      "metric": "daily_cost_max_yuan",
+      "dma_static": 86582.77604164332,
+      "dma_roll": 75406.83870858702,
+      "rolling_minus_static": -11175.937333056296,
+      "rolling_relative_change_pct": -12.907806660854876,
+      "lower_is_better": true,
+      "rolling_result": "更低"
+    },
+    {
+      "metric": "daily_cost_cvar95_yuan",
+      "dma_static": 67246.85434572029,
+      "dma_roll": 66299.10204079203,
+      "rolling_minus_static": -947.7523049282609,
+      "rolling_relative_change_pct": -1.4093630314004086,
+      "lower_is_better": true,
+      "rolling_result": "更低"
+    }
+  ],
+  "audit": {
+    "dma_static": {
+      "emergency_daily_p95": {
+        "q": 0.95,
+        "method": "linear",
+        "value": 2789.6493965703503,
+        "interpolated_position_0based": 316.34999999999997,
+        "weight_of_upper": 0.3499999999999659,
+        "lower_rank_1based": 317,
+        "upper_rank_1based": 318,
+        "lower_value": 2774.4276367808725,
+        "upper_value": 2817.918379036528,
+        "lower_date": "2025-05-01",
+        "upper_date": "2025-09-10"
+      },
+      "emergency_daily_p99": {
+        "q": 0.99,
+        "method": "linear",
+        "value": 8110.668053987473,
+        "interpolated_position_0based": 329.67,
+        "weight_of_upper": 0.6700000000000159,
+        "lower_rank_1based": 330,
+        "upper_rank_1based": 331,
+        "lower_value": 6193.103362837155,
+        "upper_value": 9055.14021530025,
+        "lower_date": "2025-04-28",
+        "upper_date": "2025-07-03"
+      },
+      "emergency_daily_cvar95": {
+        "tail_percent_requested": 5,
+        "n_days_selected": 17,
+        "actual_fraction_selected": 0.05089820359281437,
+        "mean": 5591.267171366408,
+        "sort_rule": "按值降序；相等时按原日期顺序；取前 ceil(n*tail_percent/100) 天",
+        "selected_days": [
+          {
+            "rank_descending_1based": 1,
+            "date": "2025-07-01",
+            "value": 12941.983453327837
+          },
+          {
+            "rank_descending_1based": 2,
+            "date": "2025-07-06",
+            "value": 10740.014644439249
+          },
+          {
+            "rank_descending_1based": 3,
+            "date": "2025-06-01",
+            "value": 9417.430313899076
+          },
+          {
+            "rank_descending_1based": 4,
+            "date": "2025-07-03",
+            "value": 9055.14021530025
+          },
+          {
+            "rank_descending_1based": 5,
+            "date": "2025-04-28",
+            "value": 6193.103362837155
+          },
+          {
+            "rank_descending_1based": 6,
+            "date": "2025-07-04",
+            "value": 5013.281780203997
+          },
+          {
+            "rank_descending_1based": 7,
+            "date": "2025-12-01",
+            "value": 4811.049925660351
+          },
+          {
+            "rank_descending_1based": 8,
+            "date": "2025-12-02",
+            "value": 4801.505844835344
+          },
+          {
+            "rank_descending_1based": 9,
+            "date": "2025-08-20",
+            "value": 4516.169446392011
+          },
+          {
+            "rank_descending_1based": 10,
+            "date": "2025-06-02",
+            "value": 4202.522543777791
+          },
+          {
+            "rank_descending_1based": 11,
+            "date": "2025-05-07",
+            "value": 3840.7888235837904
+          },
+          {
+            "rank_descending_1based": 12,
+            "date": "2025-07-02",
+            "value": 3683.1049506630184
+          },
+          {
+            "rank_descending_1based": 13,
+            "date": "2025-06-06",
+            "value": 3663.319708663638
+          },
+          {
+            "rank_descending_1based": 14,
+            "date": "2025-07-28",
+            "value": 3343.0451104179856
+          },
+          {
+            "rank_descending_1based": 15,
+            "date": "2025-07-05",
+            "value": 3131.597808015214
+          },
+          {
+            "rank_descending_1based": 16,
+            "date": "2025-06-16",
+            "value": 2879.565602175671
+          },
+          {
+            "rank_descending_1based": 17,
+            "date": "2025-09-10",
+            "value": 2817.918379036528
+          }
+        ]
+      },
+      "emergency_daily_cvar99": {
+        "tail_percent_requested": 1,
+        "n_days_selected": 4,
+        "actual_fraction_selected": 0.011976047904191617,
+        "mean": 10538.642156741602,
+        "sort_rule": "按值降序；相等时按原日期顺序；取前 ceil(n*tail_percent/100) 天",
+        "selected_days": [
+          {
+            "rank_descending_1based": 1,
+            "date": "2025-07-01",
+            "value": 12941.983453327837
+          },
+          {
+            "rank_descending_1based": 2,
+            "date": "2025-07-06",
+            "value": 10740.014644439249
+          },
+          {
+            "rank_descending_1based": 3,
+            "date": "2025-06-01",
+            "value": 9417.430313899076
+          },
+          {
+            "rank_descending_1based": 4,
+            "date": "2025-07-03",
+            "value": 9055.14021530025
+          }
+        ]
+      },
+      "daily_cost_cvar95": {
+        "tail_percent_requested": 5,
+        "n_days_selected": 17,
+        "actual_fraction_selected": 0.05089820359281437,
+        "mean": 67246.85434572029,
+        "sort_rule": "按值降序；相等时按原日期顺序；取前 ceil(n*tail_percent/100) 天",
+        "selected_days": [
+          {
+            "rank_descending_1based": 1,
+            "date": "2025-07-01",
+            "value": 86582.77604164332
+          },
+          {
+            "rank_descending_1based": 2,
+            "date": "2025-07-06",
+            "value": 78872.32532774964
+          },
+          {
+            "rank_descending_1based": 3,
+            "date": "2025-07-03",
+            "value": 76424.29141194726
+          },
+          {
+            "rank_descending_1based": 4,
+            "date": "2025-12-02",
+            "value": 73335.55273995706
+          },
+          {
+            "rank_descending_1based": 5,
+            "date": "2025-06-01",
+            "value": 71679.62139081054
+          },
+          {
+            "rank_descending_1based": 6,
+            "date": "2025-12-01",
+            "value": 70889.72086524291
+          },
+          {
+            "rank_descending_1based": 7,
+            "date": "2025-12-21",
+            "value": 63517.81949296336
+          },
+          {
+            "rank_descending_1based": 8,
+            "date": "2025-12-16",
+            "value": 63013.01631035882
+          },
+          {
+            "rank_descending_1based": 9,
+            "date": "2025-12-17",
+            "value": 62824.266743912805
+          },
+          {
+            "rank_descending_1based": 10,
+            "date": "2025-12-31",
+            "value": 62671.58150848289
+          },
+          {
+            "rank_descending_1based": 11,
+            "date": "2025-12-15",
+            "value": 62555.6113942396
+          },
+          {
+            "rank_descending_1based": 12,
+            "date": "2025-12-23",
+            "value": 62547.931715334336
+          },
+          {
+            "rank_descending_1based": 13,
+            "date": "2025-12-04",
+            "value": 62098.49013160598
+          },
+          {
+            "rank_descending_1based": 14,
+            "date": "2025-12-24",
+            "value": 62024.28763226913
+          },
+          {
+            "rank_descending_1based": 15,
+            "date": "2025-12-30",
+            "value": 61487.103104590504
+          },
+          {
+            "rank_descending_1based": 16,
+            "date": "2025-12-18",
+            "value": 61434.121921929625
+          },
+          {
+            "rank_descending_1based": 17,
+            "date": "2025-12-07",
+            "value": 61238.00614420705
+          }
+        ]
+      },
+      "emergency_daily_max_dates": [
+        "2025-07-01"
+      ],
+      "daily_cost_max_dates": [
+        "2025-07-01"
+      ],
+      "longest_emergency_slots_across_days": {
+        "length": 42,
+        "intervals_0based_inclusive": [
+          [
+            43639,
+            43680
+          ]
+        ],
+        "start_and_last_slot_start": [
+          [
+            "2025-12-01 01:10",
+            "2025-12-01 08:00"
+          ]
+        ]
+      },
+      "longest_emergency_days": {
+        "length": 25,
+        "intervals_0based_inclusive": [
+          [
+            187,
+            211
+          ]
+        ],
+        "start_and_end_dates_inclusive": [
+          [
+            "2025-08-07",
+            "2025-08-31"
+          ]
+        ]
+      },
+      "days_gt5000_kwh": [
+        "2025-04-28",
+        "2025-06-01",
+        "2025-07-01",
+        "2025-07-03",
+        "2025-07-04",
+        "2025-07-06"
+      ],
+      "days_gt10000_kwh": [
+        "2025-07-01",
+        "2025-07-06"
+      ]
+    },
+    "dma_roll": {
+      "emergency_daily_p95": {
+        "q": 0.95,
+        "method": "linear",
+        "value": 3437.2195379658924,
+        "interpolated_position_0based": 316.34999999999997,
+        "weight_of_upper": 0.3499999999999659,
+        "lower_rank_1based": 317,
+        "upper_rank_1based": 318,
+        "lower_value": 3414.327978900017,
+        "upper_value": 3479.7324333739525,
+        "lower_date": "2025-07-27",
+        "upper_date": "2025-09-24"
+      },
+      "emergency_daily_p99": {
+        "q": 0.99,
+        "method": "linear",
+        "value": 5361.522844951961,
+        "interpolated_position_0based": 329.67,
+        "weight_of_upper": 0.6700000000000159,
+        "lower_rank_1based": 330,
+        "upper_rank_1based": 331,
+        "lower_value": 5119.829850272642,
+        "upper_value": 5480.565663226841,
+        "lower_date": "2025-07-03",
+        "upper_date": "2025-07-04"
+      },
+      "emergency_daily_cvar95": {
+        "tail_percent_requested": 5,
+        "n_days_selected": 17,
+        "actual_fraction_selected": 0.05089820359281437,
+        "mean": 5144.3837368247805,
+        "sort_rule": "按值降序；相等时按原日期顺序；取前 ceil(n*tail_percent/100) 天",
+        "selected_days": [
+          {
+            "rank_descending_1based": 1,
+            "date": "2025-06-01",
+            "value": 10847.848643501002
+          },
+          {
+            "rank_descending_1based": 2,
+            "date": "2025-07-06",
+            "value": 8575.652855947324
+          },
+          {
+            "rank_descending_1based": 3,
+            "date": "2025-07-01",
+            "value": 8334.248436643302
+          },
+          {
+            "rank_descending_1based": 4,
+            "date": "2025-07-04",
+            "value": 5480.565663226841
+          },
+          {
+            "rank_descending_1based": 5,
+            "date": "2025-07-03",
+            "value": 5119.829850272642
+          },
+          {
+            "rank_descending_1based": 6,
+            "date": "2025-07-02",
+            "value": 5060.035205016793
+          },
+          {
+            "rank_descending_1based": 7,
+            "date": "2025-08-28",
+            "value": 4558.984709334153
+          },
+          {
+            "rank_descending_1based": 8,
+            "date": "2025-12-01",
+            "value": 4548.798486718255
+          },
+          {
+            "rank_descending_1based": 9,
+            "date": "2025-03-13",
+            "value": 4188.786307365911
+          },
+          {
+            "rank_descending_1based": 10,
+            "date": "2025-12-02",
+            "value": 4177.019991860506
+          },
+          {
+            "rank_descending_1based": 11,
+            "date": "2025-04-28",
+            "value": 4139.062621646654
+          },
+          {
+            "rank_descending_1based": 12,
+            "date": "2025-06-06",
+            "value": 4014.091196853356
+          },
+          {
+            "rank_descending_1based": 13,
+            "date": "2025-07-05",
+            "value": 3986.2981184178925
+          },
+          {
+            "rank_descending_1based": 14,
+            "date": "2025-06-02",
+            "value": 3725.987652453852
+          },
+          {
+            "rank_descending_1based": 15,
+            "date": "2025-08-20",
+            "value": 3666.7462263027355
+          },
+          {
+            "rank_descending_1based": 16,
+            "date": "2025-06-05",
+            "value": 3550.835127086093
+          },
+          {
+            "rank_descending_1based": 17,
+            "date": "2025-09-24",
+            "value": 3479.7324333739525
+          }
+        ]
+      },
+      "emergency_daily_cvar99": {
+        "tail_percent_requested": 1,
+        "n_days_selected": 4,
+        "actual_fraction_selected": 0.011976047904191617,
+        "mean": 8309.578899829618,
+        "sort_rule": "按值降序；相等时按原日期顺序；取前 ceil(n*tail_percent/100) 天",
+        "selected_days": [
+          {
+            "rank_descending_1based": 1,
+            "date": "2025-06-01",
+            "value": 10847.848643501002
+          },
+          {
+            "rank_descending_1based": 2,
+            "date": "2025-07-06",
+            "value": 8575.652855947324
+          },
+          {
+            "rank_descending_1based": 3,
+            "date": "2025-07-01",
+            "value": 8334.248436643302
+          },
+          {
+            "rank_descending_1based": 4,
+            "date": "2025-07-04",
+            "value": 5480.565663226841
+          }
+        ]
+      },
+      "daily_cost_cvar95": {
+        "tail_percent_requested": 5,
+        "n_days_selected": 17,
+        "actual_fraction_selected": 0.05089820359281437,
+        "mean": 66299.10204079203,
+        "sort_rule": "按值降序；相等时按原日期顺序；取前 ceil(n*tail_percent/100) 天",
+        "selected_days": [
+          {
+            "rank_descending_1based": 1,
+            "date": "2025-06-01",
+            "value": 75406.83870858702
+          },
+          {
+            "rank_descending_1based": 2,
+            "date": "2025-07-06",
+            "value": 74333.58258276926
+          },
+          {
+            "rank_descending_1based": 3,
+            "date": "2025-07-01",
+            "value": 73436.92544990024
+          },
+          {
+            "rank_descending_1based": 4,
+            "date": "2025-12-02",
+            "value": 71411.39350936872
+          },
+          {
+            "rank_descending_1based": 5,
+            "date": "2025-12-01",
+            "value": 69991.59930558232
+          },
+          {
+            "rank_descending_1based": 6,
+            "date": "2025-07-03",
+            "value": 69268.77331058556
+          },
+          {
+            "rank_descending_1based": 7,
+            "date": "2025-07-02",
+            "value": 64284.09256947088
+          },
+          {
+            "rank_descending_1based": 8,
+            "date": "2025-12-31",
+            "value": 63913.043116099085
+          },
+          {
+            "rank_descending_1based": 9,
+            "date": "2025-12-16",
+            "value": 63825.907993409164
+          },
+          {
+            "rank_descending_1based": 10,
+            "date": "2025-12-21",
+            "value": 63715.232567568404
+          },
+          {
+            "rank_descending_1based": 11,
+            "date": "2025-12-18",
+            "value": 63177.05633970039
+          },
+          {
+            "rank_descending_1based": 12,
+            "date": "2025-12-03",
+            "value": 63040.675544452286
+          },
+          {
+            "rank_descending_1based": 13,
+            "date": "2025-12-23",
+            "value": 62825.40562743961
+          },
+          {
+            "rank_descending_1based": 14,
+            "date": "2025-12-15",
+            "value": 62784.01332602612
+          },
+          {
+            "rank_descending_1based": 15,
+            "date": "2025-12-17",
+            "value": 61958.81003467321
+          },
+          {
+            "rank_descending_1based": 16,
+            "date": "2025-12-30",
+            "value": 61887.78611821998
+          },
+          {
+            "rank_descending_1based": 17,
+            "date": "2025-12-14",
+            "value": 61823.598589612426
+          }
+        ]
+      },
+      "emergency_daily_max_dates": [
+        "2025-06-01"
+      ],
+      "daily_cost_max_dates": [
+        "2025-06-01"
+      ],
+      "longest_emergency_slots_across_days": {
+        "length": 42,
+        "intervals_0based_inclusive": [
+          [
+            43639,
+            43680
+          ]
+        ],
+        "start_and_last_slot_start": [
+          [
+            "2025-12-01 01:10",
+            "2025-12-01 08:00"
+          ]
+        ]
+      },
+      "longest_emergency_days": {
+        "length": 27,
+        "intervals_0based_inclusive": [
+          [
+            147,
+            173
+          ]
+        ],
+        "start_and_end_dates_inclusive": [
+          [
+            "2025-06-28",
+            "2025-07-24"
+          ]
+        ]
+      },
+      "days_gt5000_kwh": [
+        "2025-06-01",
+        "2025-07-01",
+        "2025-07-02",
+        "2025-07-03",
+        "2025-07-04",
+        "2025-07-06"
+      ],
+      "days_gt10000_kwh": [
+        "2025-06-01"
+      ]
+    }
+  }
+}

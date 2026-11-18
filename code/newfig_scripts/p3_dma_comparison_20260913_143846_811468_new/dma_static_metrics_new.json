@@ -1,0 +1,39 @@
+{
+  "label": "动态融合，仅0点",
+  "metrics": {
+    "n_days": 334,
+    "pv_available_kwh": 19068889.994283333,
+    "pv_curtail_kwh": 1124626.2307701022,
+    "pv_curtail_rate": 0.05897701602491043,
+    "charge_kwh": 6901049.7749889195,
+    "discharge_kwh": 5590263.919712546,
+    "storage_loss_kwh": 1311245.4130225084,
+    "storage_loss_vs_throughput": 0.1049725789513003,
+    "storage_loss_vs_load": 0.03543132826990915,
+    "emergency_p95_kwh": 2789.6493965703503,
+    "emergency_kwh": 228646.9564935371,
+    "emergency_days": 235,
+    "plan_kwh": 20617291.95661395,
+    "adj_kwh": 20617291.95661395,
+    "cost": 13354199.916377876,
+    "evaluation_start_soc_kwh": 8872.96541590916,
+    "evaluation_end_soc_kwh": 8413.407669773904
+  },
+  "checks": {
+    "balance_max_abs_kwh": 2.2737367544323206e-13,
+    "soc_dynamics_max_abs_kwh": 1.0231815394945443e-12,
+    "soc_continuity_max_abs_kwh": 0.0,
+    "storage_loss_identity_abs_kwh": 0.0,
+    "pv_overuse_max_kwh": 0.0,
+    "soc_bounds_ok": true,
+    "passed": true
+  },
+  "official_delta": {
+    "cost": -73.9400853663683,
+    "emergency_kwh": 17.038591244490817,
+    "plan_kwh": -187.87670066207647,
+    "adj_kwh": -187.87670066207647,
+    "emergency_days": 0
+  },
+  "official_reproduced": false
+}

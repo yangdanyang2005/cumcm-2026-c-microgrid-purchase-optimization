@@ -1,0 +1,157 @@
+{
+  "evaluation": {
+    "start": "2025-02-01",
+    "end": "2025-12-31",
+    "days": 334,
+    "warmup": "2025-01",
+    "eta": 0.9,
+    "seed": 2026,
+    "rng_protocol": "original: dma_roll then dma_static, shared continuous p2.RNG",
+    "p95_method": "linear; includes zero-emergency days"
+  },
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "openpyxl": "3.1.5"
+  },
+  "source_sha256": {
+    "data\\附件1.xlsx": "af7c6747047e683a2b35deb4a7b233436fd667714df63f539e01ee882c2304c8",
+    "data\\附件2.xlsx": "2e95fd446bfafa0d8c59577b5c2e2ea8b3f1def20dde54a3062556f4da9b4c72",
+    "data\\附件3.xlsx": "8a61b06c52bd0d639a1cc37c61a7d9f5b75edcbca718f64c1bd3498ec9f9d843",
+    "code\\1.py": "a189cc14681e22ee37a1b9f107c5934c1786a92bd4bf1926cca5f6cefdbad071",
+    "code\\2.py": "4edf0056d8e9270f38bbad1eaadbab6dd0b22587a7a0dfead55c6f13b4954117",
+    "code\\3.py": "bed5c98207278670c92c7541f0ccea9ecc1d5f77d5b842c814589c4a3226b1a4",
+    "code\\utils.py": "348cbaff6a04f28148892331f5d5f42406628217ec59d33141afa842f9fd31d7",
+    "code\\lp_microgrid.py": "bbfab23540f21b825a2dbc2d0090d26cf43d7cb66c37cd9479f14e5758b7df17",
+    "code\\lp_stochastic.py": "5d7d004060b441f8f2c044b7d97b7626598829b02912ce765f35cd618c7d345b",
+    "results\\problem3_adaptive.json": "60d0289f3fa86b2f4d7bf1c36431be86425711cf3821da9068de78934d9d8cdd",
+    "results\\value\\problem3_value.json": "22114998ab2f27d84506318a161736b325194ef8aa0d21b18b7af5082059fe49"
+  },
+  "script_sha256": "5e133c241003406b10b80bf372c663f771ddb697378cc4655a0f24d074f45bd1",
+  "strategies": {
+    "dma_roll": {
+      "label": "动态融合并滚动",
+      "metrics": {
+        "n_days": 334,
+        "pv_available_kwh": 19068889.994283333,
+        "pv_curtail_kwh": 1123187.5832416825,
+        "pv_curtail_rate": 0.05890157128067775,
+        "charge_kwh": 6892439.7531852685,
+        "discharge_kwh": 5583173.353105506,
+        "storage_loss_kwh": 1309596.5701080274,
+        "storage_loss_vs_throughput": 0.10497252190737376,
+        "storage_loss_vs_load": 0.03538677467682254,
+        "emergency_p95_kwh": 3437.2195379658924,
+        "emergency_kwh": 235954.3536594746,
+        "emergency_days": 235,
+        "plan_kwh": 20613593.476139605,
+        "adj_kwh": 20627804.408766307,
+        "cost": 13394710.045925505,
+        "evaluation_start_soc_kwh": 8794.252525732587,
+        "evaluation_end_soc_kwh": 8464.082497467747
+      },
+      "checks": {
+        "balance_max_abs_kwh": 2.2737367544323206e-13,
+        "soc_dynamics_max_abs_kwh": 1.0231815394945443e-12,
+        "soc_continuity_max_abs_kwh": 0.0,
+        "storage_loss_identity_abs_kwh": 0.0,
+        "pv_overuse_max_kwh": 0.0,
+        "soc_bounds_ok": true,
+        "passed": true
+      },
+      "official_delta": {
+        "cost": -1.160647451877594,
+        "emergency_kwh": 0.2506812020437792,
+        "plan_kwh": -3.5318537689745426,
+        "adj_kwh": -3.1643060818314552,
+        "emergency_days": 0
+      },
+      "official_reproduced": false
+    },
+    "dma_static": {
+      "label": "动态融合，仅0点",
+      "metrics": {
+        "n_days": 334,
+        "pv_available_kwh": 19068889.994283333,
+        "pv_curtail_kwh": 1124626.2307701022,
+        "pv_curtail_rate": 0.05897701602491043,
+        "charge_kwh": 6901049.7749889195,
+        "discharge_kwh": 5590263.919712546,
+        "storage_loss_kwh": 1311245.4130225084,
+        "storage_loss_vs_throughput": 0.1049725789513003,
+        "storage_loss_vs_load": 0.03543132826990915,
+        "emergency_p95_kwh": 2789.6493965703503,
+        "emergency_kwh": 228646.9564935371,
+        "emergency_days": 235,
+        "plan_kwh": 20617291.95661395,
+        "adj_kwh": 20617291.95661395,
+        "cost": 13354199.916377876,
+        "evaluation_start_soc_kwh": 8872.96541590916,
+        "evaluation_end_soc_kwh": 8413.407669773904
+      },
+      "checks": {
+        "balance_max_abs_kwh": 2.2737367544323206e-13,
+        "soc_dynamics_max_abs_kwh": 1.0231815394945443e-12,
+        "soc_continuity_max_abs_kwh": 0.0,
+        "storage_loss_identity_abs_kwh": 0.0,
+        "pv_overuse_max_kwh": 0.0,
+        "soc_bounds_ok": true,
+        "passed": true
+      },
+      "official_delta": {
+        "cost": -73.9400853663683,
+        "emergency_kwh": 17.038591244490817,
+        "plan_kwh": -187.87670066207647,
+        "adj_kwh": -187.87670066207647,
+        "emergency_days": 0
+      },
+      "official_reproduced": false
+    }
+  },
+  "comparison": [
+    {
+      "metric": "pv_curtail_rate",
+      "label": "弃光率",
+      "unit": "%",
+      "dma_static": 5.8977016024910425,
+      "dma_roll": 5.890157128067775,
+      "rolling_minus_static": -0.007544474423267639,
+      "rolling_relative_change_pct": -0.12792228111508797,
+      "rolling_lower": true
+    },
+    {
+      "metric": "storage_loss_vs_throughput",
+      "label": "储能损耗率（损耗/充放电吞吐量）",
+      "unit": "%",
+      "dma_static": 10.49725789513003,
+      "dma_roll": 10.497252190737376,
+      "rolling_minus_static": -5.704392654071189e-06,
+      "rolling_relative_change_pct": -5.4341740586535606e-05,
+      "rolling_lower": true
+    },
+    {
+      "metric": "emergency_p95_kwh",
+      "label": "日紧急购电P95",
+      "unit": "kWh",
+      "dma_static": 2789.6493965703503,
+      "dma_roll": 3437.2195379658924,
+      "rolling_minus_static": 647.5701413955421,
+      "rolling_relative_change_pct": 23.21331641860363,
+      "rolling_lower": false
+    },
+    {
+      "metric": "storage_loss_vs_load",
+      "label": "补充：储能损耗/负荷电量",
+      "unit": "%",
+      "dma_static": 3.543132826990915,
+      "dma_roll": 3.5386774676822537,
+      "rolling_minus_static": -0.004455359308661033,
+      "rolling_relative_change_pct": -0.12574632468534483,
+      "rolling_lower": true
+    }
+  ],
+  "source_files_unchanged": true,
+  "elapsed_seconds": 127.56299999999464,
+  "passed": false
+}

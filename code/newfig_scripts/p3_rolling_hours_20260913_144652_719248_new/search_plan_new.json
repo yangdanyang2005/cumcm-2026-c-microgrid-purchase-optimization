@@ -1,0 +1,47 @@
+{
+  "seed": 2026,
+  "rng_protocol": "reset only clustering RNG each day using SeedSequence([seed, date.toordinal()]); preserve SOC and DMA state",
+  "configurations": {
+    "static": [],
+    "h6": [
+      6
+    ],
+    "h12": [
+      12
+    ],
+    "h18": [
+      18
+    ],
+    "h6_12": [
+      6,
+      12
+    ],
+    "h6_18": [
+      6,
+      18
+    ],
+    "h12_18": [
+      12,
+      18
+    ],
+    "h6_12_18": [
+      6,
+      12,
+      18
+    ]
+  },
+  "screening": [
+    "2025-02-01",
+    "2025-09-30"
+  ],
+  "winter_holdout": [
+    "2025-10-01",
+    "2025-12-31"
+  ],
+  "selection_metrics": [
+    "cost",
+    "emergency_p95_kwh",
+    "pv_curtail_rate"
+  ],
+  "selection_rule": "For each screening metric select the minimum among six alternative nonempty configurations; exclude static and existing h6_12_18; deduplicate. Never reselect on holdout."
+}
